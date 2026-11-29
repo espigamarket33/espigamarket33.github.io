@@ -1,14 +1,14 @@
 {
  "activo": true,
- "premiosConfirmados": false,
+ "premiosConfirmados": true,
  "moneda": "TON",
  "premios": [
-  3,
-  2,
-  1
+  0.5,
+  0.3,
+  0.2
  ],
  "premiosPorJuego": true,
  "contacto": "espigamarket33_admin",
  "carteraPremios": "UQCjyCtuNv_4WD_oKNcpC-3shkA95PMTS8WLKI8B4I0FV0Zu",
- "nota": "Los premios solo se muestran al público cuando premiosConfirmados=true. Edita los montos en 'premios' (1.º, 2.º, 3.º)."
+ "nota": "Premios confirmados por la usuaria: 0.5 / 0.3 / 0.2 TON en cada uno de los 3 juegos (3 TON por semana en total). Se muestran al público porque premiosConfirmados=true."
 }
