@@ -7,7 +7,9 @@ var CFG=window.TG_CONFIG={
   canal:'https://t.me/espigamarket33',
   urlCompartir:'https://t.me/EspigaMarket33Bot/jugar',
   textoCompartir:'🎮 ¡Juega conmigo a los mini juegos de Espiga Market 33! Gratis y sin descargar nada.',
-  marcaFondo:'#14062b'
+  marcaFondo:'#14062b',
+  /* ÚNICO lugar donde está el ID del bloque de Adsgram. Para cambiarlo, edita solo esta línea. */
+  adsgramBlockId:'61619'
 };
 var W=(window.Telegram&&window.Telegram.WebApp)||null;
 /* initData vacío = abierto fuera de Telegram (el SDK igual define el objeto) */
@@ -134,7 +136,7 @@ TG.abrirCanal=function(){TG.haptic('light');if(EN_TG){try{W.openTelegramLink(CFG
 /* ---------- anuncios recompensados (Adsgram) ----------
    SDK: https://sad.adsgram.ai/js/sad.min.js  (docs.adsgram.ai)
    Solo se muestran si el jugador toca el botón. Nunca se lanzan solos. */
-var ADSGRAM_BLOCK_ID='61619';
+var ADSGRAM_BLOCK_ID=CFG.adsgramBlockId;
 var adCtrl=null,adBusy=false;
 function escTxt(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function adsgramListo(){return !!(window.Adsgram&&typeof window.Adsgram.init==='function')}
@@ -180,6 +182,31 @@ TG.avisoAnuncio=function(fuera){
     if(fuera||!EN_TG)S.toast('📺','Solo en Telegram','Abre el juego desde el bot para ver anuncios.');
     else S.toast('📺','No hay anuncio ahora','Puedes seguir jugando igual.');
   }
+};
+/* Botón opcional en la PANTALLA DE INICIO de cada juego (visible sin jugar hasta el final).
+   o.el: contenedor · o.label: texto del botón · o.hecho: texto cuando el bono ya está activo
+   o.activo(): true si el bono ya se ganó y espera/está activo · o.onReward(): da el bono (solo dentro del juego).
+   Se muestra siempre (también fuera de Telegram); si no hay anuncio, avisa con un mensaje amable y el juego sigue igual. */
+TG.botonInicio=function(o){
+  var el=o&&o.el;if(!el)return;
+  var act=o.activo&&o.activo();
+  el.innerHTML='<div class="tgx-start card" style="margin:12px 0;padding:12px;text-align:center">'+
+    '<div style="font-size:11px;font-weight:900;letter-spacing:.5px;opacity:.8;text-transform:uppercase;margin-bottom:8px">Anuncio opcional (Adsgram)</div>'+
+    (act?'<div style="font-weight:900;color:#3dff8a;font-size:15px">'+escTxt(o.hecho||'✅ Bono activo')+'</div>'
+        :'<button class="btn tgx-ad" type="button" id="tgAdStart" style="width:100%">'+escTxt(o.label)+'</button>')+
+    '<p style="font-size:11px;opacity:.7;margin:8px 0 0;line-height:1.35">'+TG.notaAnuncio+'</p></div>';
+  var b=el.querySelector('#tgAdStart');if(!b)return;
+  b.onclick=function(){
+    if(b.disabled)return;
+    b.disabled=true;b.textContent='Cargando anuncio…';
+    TG.showAd().then(function(res){
+      try{if(o.onReward)o.onReward(res)}catch(e){}
+      TG.botonInicio(o);
+    }).catch(function(e){
+      b.disabled=false;b.textContent=o.label;
+      TG.avisoAnuncio(!EN_TG);
+    });
+  };
 };
 /* Modal opcional antes del resultado: el jugador elige ver el anuncio o pasar. */
 TG.ofrecerContinuar=function(o){

@@ -40,6 +40,7 @@ body{touch-action:manipulation}
  <div class="stage"><div class="ring"></div><div class="ring2"></div><button id="coin" aria-label="Moneda"><div class="in"><div><img src="../img/logo.png" alt="Espiga Market 33" width="88" height="88" style="width:88px;height:88px;border-radius:50%;object-fit:cover;display:block;margin:0 auto"><small>ESPIGA 33</small></div></div></button></div>
  <div class="meter"><div id="enF"></div><span id="enT"></span></div>
  <div style="display:flex;gap:10px;margin-top:14px"><button class="btn" id="retoB" style="flex:1">⏱️ Reto 15 seg</button><button class="btn sec" id="tutB">❓</button></div>
+ <div id="adStart"></div>
  <div id="meta"></div>
  <div class="card"><h3 style="text-align:left">⬆️ Mejoras</h3><div id="ups"></div></div>
  <p class="muted" style="text-align:center">Las monedas 🪙 y gemas 💎 son del juego, no tienen valor en dinero.<br>Versión de prueba</p>
@@ -100,6 +101,8 @@ function loop(now){const dt=Math.min(.25,(now-lt)/1000);lt=now;
  upAcc+=dt;if(upAcc>1){upAcc=0;drawUps();save()}
  if(R&&R.on){R.left-=dt;$('rLeft').textContent=Math.max(0,R.left).toFixed(1);if(R.left<=0)endReto()}
  requestAnimationFrame(loop)}
+let adBono=false;function adBtn(){if(window.TG&&TG.botonInicio)TG.botonInicio({el:$('adStart'),label:'📺 Ver anuncio: recarga tu energía ⚡',hecho:'✅ Energía recargada (bono de esta sesión)',activo:()=>adBono,onReward:()=>{adBono=true;T.en=enMax();S.sfx('power')}})}
+adBtn();
 /* Reto 15 segundos */
 let R=null;
 $('retoB').onclick=()=>{S.sfx('click');const o=S.el('<div id="reto"><div class="muted" style="letter-spacing:3px;font-weight:900">RETO 15 SEGUNDOS</div><div class="t" id="rLeft">3</div><div style="font-size:22px;font-weight:900">⭐ <span id="rPts">0</span></div><div class="stage" style="height:280px"><div class="ring"></div><button id="rCoin" style="position:relative;width:230px;height:230px;border-radius:50%;border:0;background:'+$('coin').style.background+';box-shadow:0 0 50px #FFD400"><div style="font-size:80px;color:#fff;font-weight:1000">S</div></button></div><div class="muted" id="rHint">¡Prepárate!</div></div>');document.body.appendChild(o);combo=0;R={on:false,taps:0,pts:0,left:15};

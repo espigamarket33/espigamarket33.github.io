@@ -28,6 +28,7 @@ body{overflow:hidden;touch-action:none;position:fixed;inset:0}
  <p style="opacity:.85;margin:10px 0">Esquiva obstáculos, junta cupones y viaja por 5 zonas.</p>
  <div class="card" style="display:flex;justify-content:space-around;padding:10px"><div><div class="muted">Tu récord</div><b style="font-size:22px;color:var(--y)" id="mBest">0</b></div><div><div class="muted">Mejor distancia</div><b style="font-size:22px;color:var(--c)" id="mDist">0 m</b></div></div>
  <button class="btn big" id="go">▶ ¡JUGAR!</button>
+ <div id="adStart"></div>
  <div id="meta"></div>
  <div class="card"><b>Poderes</b><div class="legend"><div><b>🛡️</b>Escudo: aguanta un golpe</div><div><b>🧲</b>Imán: atrae cupones</div><div><b>✖️2</b>Doble puntos</div><div><b>💎</b>Gema rara</div><div><b>🎁</b>Cofre sorpresa</div><div><b>🎟️</b>Cupón: +10 y combo</div></div></div>
  <button class="btn sec sm" id="tutB">❓ Cómo se juega</button>
@@ -55,12 +56,13 @@ let st,run=false,paused=false,last=0,stars=[];
 for(let i=0;i<60;i++)stars.push({x:Math.random(),y:Math.random(),s:Math.random()*2+.5,v:Math.random()*.6+.4});
 function skin(){return SK.find(s=>s.id===S.skin())||SK[0]}
 function hero(){$('mHero').textContent=skin().icon+'🎟️'}
-function menu(){run=false;$('menu').classList.remove('hidden');$('hud').classList.add('hidden');$('combo').textContent='';$('mBest').textContent=S.fmt(S.best());$('mDist').textContent=S.fmt(S.stat('max_metros'))+' m';S.metaTabs($('meta'));hero();if(!idling)idle()}
+let adBono=false;function adBtn(){if(window.TG&&TG.botonInicio)TG.botonInicio({el:$('adStart'),label:'📺 Ver anuncio: empieza con escudo 🛡️',hecho:'✅ Bono listo: empezarás con escudo 🛡️',activo:()=>adBono,onReward:()=>{adBono=true}})}
+function menu(){run=false;adBtn();$('menu').classList.remove('hidden');$('hud').classList.add('hidden');$('combo').textContent='';$('mBest').textContent=S.fmt(S.best());$('mDist').textContent=S.fmt(S.stat('max_metros'))+' m';S.metaTabs($('meta'));hero();if(!idling)idle()}
 let idleT=0,idling=false;function idle(){if(run){idling=false;return}idling=true;idleT+=1/60;drawBG(ZONES[0],null,0,idleT*300);requestAnimationFrame(idle)}
 $('go').onclick=()=>{S.sfx('click');S.tutorial().then(start)};
 $('tutB').onclick=()=>S.tutorial(true);
 function start(){st={lane:1,vx:1,prevLane:1,lt:-9,obs:[],speed:330,score:0,cup:0,dist:0,spawn:.8,combo:0,ct:0,maxMult:1,casi:0,pow:{shield:0,mag:0,x2:0},zone:0,zt:0,shake:0,t:0,chests:0,gems:0,inv:0,trail:[],off:0,pows:0,dead:false,continued:false};
- $('menu').classList.add('hidden');$('hud').classList.remove('hidden');$('hB').textContent=S.fmt(S.best());run=true;paused=false;last=performance.now();S.sfx('whoosh');S.banner('ZONA 1 · CIUDAD','¡VAMOS!');requestAnimationFrame(loop)}
+ if(adBono){st.pow.shield=12;adBono=false}$('menu').classList.add('hidden');$('hud').classList.remove('hidden');$('hB').textContent=S.fmt(S.best());run=true;paused=false;last=performance.now();S.sfx('whoosh');S.banner('ZONA 1 · CIUDAD','¡VAMOS!');requestAnimationFrame(loop)}
 function move(d){if(!run||st.dead)return;const n=Math.max(0,Math.min(2,st.lane+d));if(n===st.lane)return;st.prevLane=st.lane;st.lane=n;st.lt=st.t;S.sfx('tap',n*2);S.vib(8)}
 let sx=null,sy=0;addEventListener('pointerdown',e=>{if(!run||e.target.closest('#sbar,.modal'))return;sx=e.clientX;sy=e.clientY});
 addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;if(Math.abs(dx)>25)move(dx>0?1:-1);else move(e.clientX<innerWidth/2?-1:1);sx=null});
