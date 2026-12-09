@@ -1,0 +1,35 @@
+<!doctype html><html lang="es" data-tg-page="pagos"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#14062b"><title>Pagos realizados · Espiga Market 33</title><link rel="icon" type="image/png" href="../img/logo.png"><link rel="stylesheet" href="../motor.css"><link rel="stylesheet" href="tg.css"><script src="https://telegram.org/js/telegram-web-app.js"></script><script src="tg.js"></script>
+<style>.card{text-align:left;margin-top:12px}.card h2{font-size:18px;margin:0 0 8px}.card ul{margin:6px 0 0;padding-left:20px}.card li{margin:5px 0;font-size:14px;line-height:1.4}
+table.pg{width:100%;border-collapse:collapse;font-size:12px}table.pg th,table.pg td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}table.pg a{color:#7fd0ff}
+.tbl{display:grid;gap:8px;margin-top:6px}.fila{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px;line-height:1.4}.fila b{color:var(--y,#FFD400)}</style></head>
+<body><div class="wrap" style="text-align:center;padding-top:18px">
+<div class="big-emoji" style="font-size:54px">💸</div>
+<div class="title" style="font-size:26px">Pagos realizados</div>
+<p class="muted">Registro público de los premios del concurso semanal pagados en TON</p>
+<div class="card" id="pgVacio" style="display:none"><h2>Aún no hay pagos</h2><p class="muted" style="font-size:13px">Todavía no se ha pagado ningún premio. Cuando se pague, aparecerá aquí con la fecha, el puesto, el código del jugador, el monto y el enlace a la transacción en la cadena TON, para que cualquiera pueda verificarlo.</p></div>
+<div class="card" id="pgTabla" style="display:none"><h2>Premios pagados</h2><div class="tbl" id="pgFilas"></div><p class="muted" style="font-size:12px;margin-top:8px" id="pgAct"></p></div>
+<div class="card"><h2>🔎 Cómo verificar</h2><ul>
+<li>Cada pago trae un enlace “Ver transacción” a un explorador público de TON (tonviewer.com).</li>
+<li>La cartera que paga es siempre la misma. Puedes ver todo su historial aquí: <span id="pgCartera">cargando…</span></li>
+<li>Mostramos el <b>código de jugador</b> y la inicial del nombre, nunca tu @usuario ni tu dirección completa.</li></ul></div>
+<a class="btn sec" href="ranking.html" style="margin-top:14px;width:100%;box-sizing:border-box">🏆 Concurso semanal</a>
+<a class="btn sec" href="index.html" style="margin-top:12px;width:100%;box-sizing:border-box">← Menú de juegos</a>
+</div>
+<script>(function(){
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var t=Math.floor(Date.now()/60000);
+fetch('ranking-config.json?t='+t).then(function(r){return r.json()}).then(function(c){
+  var w=c&&c.carteraPremios;
+  $('pgCartera').innerHTML=w?'<a href="https://tonviewer.com/'+esc(w)+'" target="_blank" rel="noopener" style="color:#7fd0ff">'+esc(w.slice(0,6))+'…'+esc(w.slice(-6))+' (tonviewer)</a>':'se publicará con el primer pago.';
+}).catch(function(){$('pgCartera').textContent='no disponible'});
+fetch('pagos.json?t='+t,{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+  var l=(d&&d.pagos)||[];
+  if(!l.length){$('pgVacio').style.display='';return}
+  $('pgTabla').style.display='';
+  $('pgFilas').innerHTML=l.slice().reverse().map(function(p){
+    var m=['🥇','🥈','🥉'][(p.lugar||0)-1]||'🏅';
+    return '<div class="fila"><b>'+esc(p.monto)+' '+esc(p.moneda||'TON')+'</b> · '+m+' '+esc(p.lugar)+'.º lugar · '+esc(p.juego)+'<br>Semana del '+esc(p.semana)+' · jugador '+esc(p.jugador)+'<br>Pagado: '+esc(p.fecha)+(p.tx?' · <a href="https://tonviewer.com/transaction/'+esc(p.tx)+'" target="_blank" rel="noopener" style="color:#7fd0ff">Ver transacción</a>':'')+'</div>'}).join('');
+  if(d.actualizado)$('pgAct').textContent='Actualizado: '+d.actualizado;
+}).catch(function(){$('pgVacio').style.display=''});
+})();</script></body></html>

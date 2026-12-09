@@ -45,7 +45,7 @@ body{touch-action:manipulation}
  <div class="cats" id="cats"></div>
  <div id="meta"></div>
  <button class="btn sec sm" id="tutB">❓ Cómo se juega</button>
- <p class="muted" style="margin-top:12px">Productos reales de Mercado Libre y AliExpress, en pesos mexicanos. Al contestar puedes abrir la oferta.<br>Los precios pueden cambiar · Sin premios en dinero</p>
+ <p class="muted" style="margin-top:12px">Productos reales de Mercado Libre y AliExpress, en pesos mexicanos. Al contestar puedes abrir la oferta.<br>Los precios pueden cambiar · 📺 Anuncios opcionales, solo si tú los pides · <a href="anuncios.html" style="color:inherit">Anuncios y concurso</a></p>
 </div>
 <div id="game" class="hidden">
  <div class="hdr"><span>Ronda <span id="rd">1</span>/<span id="rN">10</span></span><span class="pill" id="streak">🔥 0</span><span style="color:var(--y);font-size:22px">⭐ <span id="pt">0</span></span></div>
@@ -109,7 +109,7 @@ $('lSkip').onclick=()=>{if(g.lock||g.used.s)return;g.used.s=1;$('lSkip').disable
 $('lTime').onclick=()=>{if(g.lock||g.used.t)return;g.used.t=1;$('lTime').disabled=true;S.add('comodines',1);S.sfx('power');g.total+=5;S.float(innerWidth-50,140,'+5 seg','#3dff8a',24)};
 function end(){clearInterval(tm);
  if(!g.adExtra&&g.ok<g.R&&window.TG&&TG.ofrecerContinuar){
-  TG.ofrecerContinuar({titulo:'Fin de la partida',sub:'Mira un anuncio y juega una pregunta extra. Solo una vez por partida.',si:'📺 Ver anuncio para +1 pregunta extra',no:'Ver resultado',onReward:()=>{g.adExtra=true;g.R+=1;$('rN').textContent=g.R;next()},onSkip:finPartida});
+  TG.ofrecerContinuar({titulo:'Fin de la partida',sub:'Si quieres, mira un anuncio y gana una pregunta extra. Solo una vez por partida.',si:'📺 Ver anuncio para ganar una pregunta extra',no:'No, gracias · ver resultado',onReward:()=>{g.adExtra=true;g.R+=1;$('rN').textContent=g.R;next()},onSkip:finPartida});
   return}
  finPartida()}
 function finPartida(){const perfect=g.ok===g.R&&g.R>=10;let bonus=perfect?500:0;g.pts+=bonus;const noHelp=!Object.keys(g.used).length;

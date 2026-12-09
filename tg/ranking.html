@@ -13,7 +13,7 @@ table.lb td small{opacity:.55;font-weight:700;margin-left:6px;font-size:11px}
 </style></head>
 <body><div class="wrap" style="text-align:center;padding-top:18px">
 <div class="big-emoji" style="font-size:54px">🏆</div>
-<div class="title" style="font-size:28px">Ranking semanal</div>
+<div class="title" style="font-size:26px">Concurso semanal (ranking)</div>
 <p class="muted" id="rkSem">Cargando…</p>
 <p class="rk-cd" id="rkCd"></p>
 <div class="card" id="rkPremios" style="margin-top:10px"></div>
@@ -23,6 +23,7 @@ table.lb td small{opacity:.55;font-weight:700;margin-left:6px;font-size:11px}
 <p class="muted" id="rkAct" style="margin-top:8px;font-size:12px"></p>
 <div class="card" id="rkTon" style="margin-top:12px"></div>
 <a class="btn big" id="rkJugar" href="esquiva.html" style="margin-top:14px;width:100%;box-sizing:border-box">🎮 Jugar</a>
+<a class="btn sec" href="pagos.html" style="margin-top:12px;width:100%;box-sizing:border-box">💸 Pagos realizados</a>
 <a class="btn sec" href="../reglas-ranking.html" style="margin-top:12px;width:100%;box-sizing:border-box">📜 Reglas del ranking</a>
 <a class="btn sec" href="index.html" style="margin-top:12px;width:100%;box-sizing:border-box">← Menú de juegos</a>
 </div>
@@ -39,7 +40,7 @@ $('rkTabs').onclick=function(e){var b=e.target.closest('.rk-tab');if(!b)return;s
 function premios(){
   var p=cfg.premios||[],m=cfg.moneda||'TON';
   if(cfg.premiosConfirmados&&p.length){
-    $('rkPremios').innerHTML='<b>🎁 Premios de esta semana'+(cfg.premiosPorJuego?' (en cada juego)':'')+'</b><div style="margin-top:6px">'+p.map(function(v,i){return ['🥇','🥈','🥉'][i]+' '+(i+1)+'.º lugar: <b>'+esc(v)+' '+esc(m)+'</b>'}).join('<br>')+'</div><p class="muted" style="margin-top:6px">Gratis, sin compra. Ver reglas abajo.</p>';
+    $('rkPremios').innerHTML='<b>🎁 Premios del concurso semanal'+(cfg.premiosPorJuego?' (en cada juego)':'')+'</b><div style="margin-top:6px">'+p.map(function(v,i){return ['🥇','🥈','🥉'][i]+' '+(i+1)+'.º lugar: <b>'+esc(v)+' '+esc(m)+'</b>'}).join('<br>')+'</div><p class="muted" style="margin-top:6px">Los premios se dan por puntaje en el ranking, <b>no por ver anuncios</b>. Los anuncios del juego son opcionales y no dan puntos ni boletos. Gratis, sin compra, solo +18. <a href="pagos.html" style="color:inherit">Ver pagos realizados</a> · <a href="anuncios.html" style="color:inherit">Anuncios</a></p>';
   }else $('rkPremios').innerHTML='<b>🎁 Premios</b><p class="muted" style="margin-top:4px">Muy pronto anunciaremos los premios en el canal <a href="https://t.me/espigamarket33" style="color:inherit">@espigamarket33</a>. ¡Tus puntajes de esta semana ya cuentan!</p>';
 }
 function cuenta(){if(!datos)return;var f=new Date(datos.cierre).getTime()-Date.now();

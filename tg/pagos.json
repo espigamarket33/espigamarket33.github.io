@@ -1,0 +1,5 @@
+{
+ "actualizado": null,
+ "nota": "Registro público de premios pagados. Cada pago: fecha (YYYY-MM-DD), semana (lunes YYYY-MM-DD), juego, lugar, jugador (código #XXXX), monto, moneda, tx (hash de la transacción en TON). Todavía no se ha pagado ningún premio.",
+ "pagos": []
+}

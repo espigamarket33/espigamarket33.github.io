@@ -139,6 +139,8 @@ var adCtrl=null,adBusy=false;
 function escTxt(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function adsgramListo(){return !!(window.Adsgram&&typeof window.Adsgram.init==='function')}
 TG.puedeAnuncio=function(){return !!(EN_TG&&adsgramListo())};
+/* Aviso fijo que acompaña a todo botón de anuncio (transparencia: dónde, qué y qué NO da) */
+TG.notaAnuncio='Anuncio de video de Adsgram (unos 15-30 s), solo si tú lo pides. El bono vale solo dentro del juego: no da dinero ni TON y no hace falta para jugar ni para el concurso semanal. <a href="anuncios.html" style="color:inherit">Más información</a>';
 function ctrlAds(){
   if(adCtrl)return adCtrl;
   if(!adsgramListo())return null;
@@ -183,12 +185,13 @@ TG.avisoAnuncio=function(fuera){
 TG.ofrecerContinuar=function(o){
   o=o||{};
   if(!TG.puedeAnuncio()||!window.S||!S.modal){if(o.onSkip)o.onSkip();return}
-  var si=o.si||'📺 Ver anuncio para continuar · +1 vida';
+  var si=o.si||'📺 Ver anuncio para ganar una vida extra';
   var m=S.modal(
     '<div class="big-emoji">📺</div><h2>'+escTxt(o.titulo||'¿Continuar?')+'</h2>'+
-    '<p style="opacity:.85;margin:8px 0 18px">'+escTxt(o.sub||'Mira un anuncio corto para seguir jugando.')+'</p>'+
+    '<p style="opacity:.85;margin:8px 0 8px">'+escTxt(o.sub||'Puedes ver un anuncio (opcional) para ganar una vida extra.')+'</p>'+
+    '<p style="font-size:11px;opacity:.65;margin:0 0 14px;line-height:1.35">'+TG.notaAnuncio+'</p>'+
     '<button class="btn big tgx-ad" type="button" id="tgAdSi">'+escTxt(si)+'</button>'+
-    '<button class="btn sec" type="button" id="tgAdNo" style="margin-top:12px;width:100%">'+escTxt(o.no||'Ver resultado')+'</button>',
+    '<button class="btn sec" type="button" id="tgAdNo" style="margin-top:12px;width:100%">'+escTxt(o.no||'No, gracias · ver resultado')+'</button>',
     {close:false}
   );
   var bSi=m.querySelector('#tgAdSi'),bNo=m.querySelector('#tgAdNo'),cerrado=false;
@@ -217,7 +220,7 @@ function engancharResultado(){
     o=o||{};
     var ad=o.ad,label=ad&&ad.label;
     if(ad&&label&&TG.puedeAnuncio()){
-      o.extra=(o.extra||'')+'<button class="btn big tgx-ad" type="button" id="rAd" style="margin-top:12px;width:100%">'+escTxt(label)+'</button>';
+      o.extra=(o.extra||'')+'<button class="btn big tgx-ad" type="button" id="rAd" style="margin-top:12px;width:100%">'+escTxt(label)+'</button><p id="rAdNota" style="font-size:11px;opacity:.65;margin:6px 0 0;line-height:1.35">'+TG.notaAnuncio+'</p>';
     }else ad=null;
     var r=orig.call(S,o);
     var btn=document.getElementById('rAd');
@@ -226,7 +229,7 @@ function engancharResultado(){
         if(btn.disabled)return;
         btn.disabled=true;btn.textContent='Cargando anuncio…';
         TG.showAd().then(function(res){
-          btn.remove();
+          btn.remove();var nt=document.getElementById('rAdNota');if(nt)nt.remove();
           try{if(ad.onReward)ad.onReward(res)}catch(e){}
         }).catch(function(){
           btn.disabled=false;btn.textContent=label;
