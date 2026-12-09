@@ -9,7 +9,7 @@ var CFG=window.TG_CONFIG={
   textoCompartir:'🎮 ¡Juega conmigo a los mini juegos de Espiga Market 33! Gratis y sin descargar nada.',
   marcaFondo:'#14062b',
   /* ÚNICO lugar donde está el ID del bloque de Adsgram. Para cambiarlo, edita solo esta línea. */
-  adsgramBlockId:'61619'
+  adsgramBlockId: '64592'
 };
 var W=(window.Telegram&&window.Telegram.WebApp)||null;
 /* initData vacío = abierto fuera de Telegram (el SDK igual define el objeto) */
