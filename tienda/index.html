@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1f5b3a">
+<title>Tienda Loca · Espiga Market</title>
+<meta name="description" content="Tienda Loca: atiende a los clientes de tu mercadito, cobra rápido, mejora tu tienda y supera 30 niveles. Juego gratis para celular y computadora.">
+<meta property="og:title" content="Tienda Loca · Espiga Market">
+<meta property="og:description" content="Atiende clientes, cobra rápido y mejora tu mercadito. 30 niveles gratis.">
+<meta property="og:image" content="https://espigamarket33.github.io/tienda/og.jpg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="cv"></canvas>
+
+  <!-- MENÚ -->
+  <section id="menu" class="scr">
+    <div class="logo">
+      <svg class="wheat" viewBox="0 0 64 64" aria-hidden="true"><use href="#wheat"/></svg>
+      <div class="brand">Espiga Market</div>
+      <h1><span>Tienda</span><span class="l2">Loca</span></h1>
+    </div>
+    <div class="spacer"></div>
+    <div class="menu-btns">
+      <button class="btn big gold" id="bPlay"><b data-t="play"></b><small id="playSub"></small></button>
+      <button class="btn green" id="bLevels" data-t="levels"></button>
+      <button class="btn green" id="bShop" data-t="shop"></button>
+    </div>
+    <div class="menu-foot">
+      <button class="chip" id="bLang">ES / EN</button>
+      <button class="chip" id="bSfx"></button>
+      <button class="chip" id="bMusic"></button>
+    </div>
+    <div class="wallet-pill"><i class="coin"></i><span id="mWallet">0</span></div>
+  </section>
+
+  <!-- NIVELES -->
+  <section id="levels" class="scr panel-scr">
+    <div class="panel">
+      <div class="ph"><h2 data-t="levels"></h2><div class="stars-total"><i class="star on"></i><span id="starTotal">0</span></div></div>
+      <div class="grid" id="lvGrid"></div>
+      <button class="btn green" data-back data-t="back"></button>
+    </div>
+  </section>
+
+  <!-- INTRO DE NIVEL -->
+  <section id="intro" class="scr panel-scr">
+    <div class="panel">
+      <div class="ribbon" id="inTitle"></div>
+      <div class="newbox" id="inNew"></div>
+      <div class="goal"><span data-t="goal"></span> <b><i class="coin"></i><span id="inGoal"></span></b> <span data-t="in"></span> <b id="inTime"></b></div>
+      <div class="starrow" id="inStars"></div>
+      <button class="btn big gold" id="bStart" data-t="start"></button>
+      <button class="btn ghost" data-back-menu data-t="menu"></button>
+    </div>
+  </section>
+
+  <!-- PAUSA -->
+  <section id="pause" class="scr panel-scr">
+    <div class="panel">
+      <div class="ribbon" data-t="paused"></div>
+      <button class="btn big gold" id="bResume" data-t="resume"></button>
+      <button class="btn green" id="bRestart" data-t="restart"></button>
+      <div class="row">
+        <button class="chip" id="pSfx"></button>
+        <button class="chip" id="pMusic"></button>
+        <button class="chip" id="pLang">ES / EN</button>
+      </div>
+      <button class="btn ghost" data-back-menu data-t="menu"></button>
+    </div>
+  </section>
+
+  <!-- GANASTE -->
+  <section id="win" class="scr panel-scr">
+    <div class="panel">
+      <div class="ribbon" id="winTitle" data-t="levelDone"></div>
+      <div class="bigstars" id="winStars"><i class="star"></i><i class="star"></i><i class="star"></i></div>
+      <div class="stat"><span data-t="earned"></span><b><i class="coin"></i><span id="winCoins"></span></b></div>
+      <div class="stat small"><span data-t="served"></span><b id="winServed"></b></div>
+      <div class="stat small"><span data-t="bestCombo"></span><b id="winCombo"></b></div>
+      <button class="btn ad" id="bDouble"><span class="tv"></span><b data-t="double"></b><small data-t="watchAd"></small></button>
+      <button class="btn big gold" id="bNext" data-t="next"></button>
+      <div class="row">
+        <button class="btn green half" id="bWinShop" data-t="shop"></button>
+        <button class="btn green half" id="bWinRetry" data-t="retry"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERDISTE -->
+  <section id="lose" class="scr panel-scr">
+    <div class="panel">
+      <div class="ribbon red" data-t="timeUp"></div>
+      <p class="lose-msg" id="loseMsg"></p>
+      <div class="stat small"><span data-t="kept"></span><b><i class="coin"></i><span id="loseCoins"></span></b></div>
+      <button class="btn ad" id="bRevive"><span class="tv"></span><b data-t="revive"></b><small data-t="watchAd"></small></button>
+      <button class="btn big gold" id="bRetry" data-t="retry"></button>
+      <div class="row">
+        <button class="btn green half" id="bLoseShop" data-t="shop"></button>
+        <button class="btn ghost half" data-back-menu data-t="menu"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIENDA DE MEJORAS -->
+  <section id="shop" class="scr panel-scr">
+    <div class="panel">
+      <div class="ph"><h2 data-t="shopTitle"></h2><div class="wallet-pill inline"><i class="coin"></i><span id="sWallet">0</span></div></div>
+      <div class="upgrades" id="upList"></div>
+      <button class="btn big gold" id="bShopGo" data-t="continue"></button>
+    </div>
+  </section>
+
+  <div id="adwait" class="scr"><div class="spinner"></div><p data-t="adLoading"></p></div>
+  <div id="toast"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="wheat" viewBox="0 0 64 64">
+    <g fill="#f2c230" stroke="#9a6a00" stroke-width="1.5">
+      <path d="M32 60 V22" fill="none" stroke="#f2c230" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="32" cy="12" rx="5" ry="9"/>
+      <ellipse cx="24" cy="24" rx="4.5" ry="8.5" transform="rotate(-35 24 24)"/>
+      <ellipse cx="40" cy="24" rx="4.5" ry="8.5" transform="rotate(35 40 24)"/>
+      <ellipse cx="23" cy="36" rx="4.5" ry="8.5" transform="rotate(-40 23 36)"/>
+      <ellipse cx="41" cy="36" rx="4.5" ry="8.5" transform="rotate(40 41 36)"/>
+      <ellipse cx="23" cy="48" rx="4.5" ry="8.5" transform="rotate(-45 23 48)"/>
+      <ellipse cx="41" cy="48" rx="4.5" ry="8.5" transform="rotate(45 41 48)"/>
+    </g>
+  </symbol>
+</svg>
+<script src="ads.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
